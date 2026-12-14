@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">AccessForAll</string>
+    <string name="title_activity_main">AccessForAll</string>
+    <string name="package_name">com.accessforall.app</string>
+    <string name="custom_url_scheme">com.accessforall.app</string>
+</resources>

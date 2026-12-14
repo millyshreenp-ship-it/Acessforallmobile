@@ -1,0 +1,177 @@
+/* AccessForAll phone layout. Copied into the app by scripts/build.js and loaded after the site's own CSS.
+   Everything is scoped to html.afa-app, so ../web is never affected. */
+
+:root {
+  /* Android WebView reports system-bar sizes either through env() or through Capacitor's injected variables. max() uses whichever exists. */
+  --sat: max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px));
+  --sab: max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px));
+  --sal: max(env(safe-area-inset-left, 0px), var(--safe-area-inset-left, 0px));
+  --sar: max(env(safe-area-inset-right, 0px), var(--safe-area-inset-right, 0px));
+  --gx: max(16px, var(--sal), var(--sar));
+  --bar-h: calc(var(--sat) + 56px);
+  --tabs-h: calc(64px + var(--sab));
+}
+
+html.afa-app {
+  padding: 0;                       /* app.css pads :root by the top inset; the top bar does that now */
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--bar-h) + 12px);
+}
+html.afa-app body {
+  padding-inline: var(--gx);        /* never use the padding shorthand here: it removed the side margins */
+  padding-bottom: calc(var(--tabs-h) + 20px);
+  overflow-wrap: break-word;
+  -webkit-tap-highlight-color: transparent;
+}
+html.afa-app img, html.afa-app video, html.afa-app iframe { max-width: 100%; }
+html.afa-app .wrap { max-width: none; }
+
+/* The marketing parts of the website have no place in the app. */
+html.afa-app .top, html.afa-app .hero, html.afa-app footer.foot { display: none; }
+html.afa-app .afa-off { display: none !important; }
+html.afa-home:not(.afa-ready) main > .sec:not(#demo) { display: none; }   /* no flash of every screen before the script runs */
+
+/* ---------- top bar ---------- */
+.afa-bar {
+  position: sticky; top: 0; z-index: 40;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin-inline: calc(-1 * var(--gx));
+  padding: calc(var(--sat) + 6px) var(--gx) 6px;
+  min-height: calc(var(--sat) + 56px);
+  background: var(--bg); border-bottom: 1.5px solid var(--line);
+}
+.afa-bar .brand {
+  display: inline-flex; align-items: center; gap: .75rem; min-width: 0;
+  font: 800 calc(1.2rem) / 1 var(--font-display); color: var(--fg); letter-spacing: -.02em;
+}
+.afa-bar .mark { flex: none; width: .95rem; height: .95rem; margin-left: .4rem; }
+.afa-set { gap: .45rem; padding: 0 .85rem; flex: none; }
+.afa-set svg { width: 1.25em; height: 1.25em; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- screens ---------- */
+html.afa-app main > .sec { padding-block: 16px 8px; border-top: 0; }
+html.afa-app .sec-head { gap: .4rem; margin-bottom: 1rem; max-width: none; }
+html.afa-app .sec-head .eyebrow { display: none; }
+html.afa-app .sec-head h2 { font-size: 1.55rem; line-height: 1.12; }
+html.afa-app .sec-head p:not(.eyebrow) { font-size: .975rem; color: var(--muted); }
+html.afa-app #demo .sec-head p, html.afa-app #visual .sec-head p,
+html.afa-app #hearing .sec-head p, html.afa-app #motor .sec-head p { display: none; }
+html.afa-app h3 { font-size: 1.15rem; }
+
+/* ---------- bottom tab bar ---------- */
+.afa-tabs {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+  padding: 6px var(--gx) calc(6px + var(--sab));
+  background: var(--surface); border-top: 1.5px solid var(--line);
+  font-size: calc(11px + (var(--ts, 1) - 1) * 3px);   /* grows a little with the text-size setting, never enough to break the bar */
+}
+.afa-tab {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  min-width: 0; min-height: 52px; padding: 2px 0; border: 0; border-radius: 12px;
+  background: none; color: var(--muted); cursor: pointer; text-decoration: none;
+  font: 700 1em/1.1 var(--font-body);
+}
+.afa-tab .ico { display: grid; place-items: center; width: 3.6em; height: 2.1em; border-radius: 1.05em; transition: background .2s; }
+.afa-tab svg { width: 2.15em; height: 2.15em; max-width: 26px; max-height: 26px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.afa-tab[aria-current="page"] { color: var(--fg); }
+.afa-tab[aria-current="page"] .ico { background: var(--focus); color: #0B1226; }
+.afa-tab span.lab { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html.afa-kb .afa-tabs { display: none; }       /* the keyboard is up: give the space back */
+
+/* Tools: Visual / Hearing / Motor switch */
+.afa-sub-wrap { position: sticky; top: var(--bar-h); z-index: 30; margin-inline: calc(-1 * var(--gx)); padding: 10px var(--gx); background: var(--bg); }
+.afa-sub { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; background: var(--surface2); border: 1.5px solid var(--line); border-radius: 14px; }
+.afa-sub button { min-height: 44px; border: 0; border-radius: 10px; background: transparent; color: var(--fg); font: inherit; font-weight: 700; cursor: pointer; }
+.afa-sub button[aria-selected="true"] { background: var(--fg); color: var(--bg); }
+
+/* ---------- display settings as a bottom sheet ---------- */
+.afa-scrim { position: fixed; inset: 0; z-index: 65; background: rgba(5, 10, 25, .55); }
+html.afa-sheet { overflow: hidden; }
+html.afa-app #settings {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 70; margin: 0;
+  max-height: calc(100dvh - var(--sat) - 20px); overflow: auto; overscroll-behavior: contain;
+  padding: 10px var(--gx) calc(24px + var(--sab));
+  border: 0; border-top: 2px solid var(--fg); border-radius: 22px 22px 0 0;
+  box-shadow: 0 -14px 40px rgba(0, 0, 0, .28);
+}
+.afa-grab { width: 44px; height: 5px; margin: 0 auto 6px; border-radius: 3px; background: var(--line); }
+.afa-sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+html.afa-app .set-grid { grid-template-columns: 1fr; gap: 1.1rem; }
+
+/* ---------- components ---------- */
+html.afa-app .btn { min-height: max(48px, var(--target)); border-radius: 12px; }
+html.afa-app .btn.small { padding: .35rem .9rem; }
+html.afa-app .card, html.afa-app .report { grid-template-columns: minmax(0, 1fr); }   /* a wide child must never stretch the column past the card */
+html.afa-app .card { padding: 16px; border-radius: 16px; gap: 14px; }
+html.afa-app .cc-pick input[type="text"] { min-width: 0; }
+html.afa-app .cc-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.75rem), 1fr)); }   /* two pickers side by side, stacked when text is enlarged */
+.afa-scroll { max-width: 100%; overflow-x: auto; }
+html.afa-app .cards, html.afa-app .live-grid, html.afa-app .demo { gap: 14px; }
+html.afa-app .card-h { gap: .35rem .75rem; }
+html.afa-app .tag { font-size: .75rem; }
+html.afa-app .row { gap: 10px; }
+html.afa-app .card .row:not(:has(output)) { align-items: stretch; }
+html.afa-app .card .row:not(:has(output)) > .btn { flex: 1 1 9rem; }
+html.afa-app input[type="text"], html.afa-app input[type="email"], html.afa-app input[type="tel"], html.afa-app input[type="url"],
+html.afa-app textarea, html.afa-app select, html.afa-app #liveUrl, html.afa-app #liveHtml, html.afa-app .srv input { border-radius: 12px; font-size: max(16px, 1rem); min-height: max(48px, var(--target)); }
+html.afa-app textarea { min-height: 7rem; }
+html.afa-app .check { min-height: max(48px, var(--target)); }
+
+/* option groups: equal-width tiles instead of a ragged wrap */
+html.afa-app .seg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+html.afa-app .seg:has(> label:nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+html.afa-app .seg span { justify-content: center; text-align: center; padding: .4rem .5rem; border-radius: 12px; line-height: 1.2; min-height: max(48px, var(--target)); }
+html.afa-app .seg input:focus-visible + span { outline: 3px solid var(--fg); outline-offset: 2px; box-shadow: 0 0 0 6px var(--focus); }
+
+/* demo screen */
+html.afa-app .demo-bar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 8px; }
+html.afa-app .demo-bar #btnFix { grid-column: 1 / -1; }
+html.afa-app .demo-bar .btn { padding: .3rem .25rem; font-size: .9rem; line-height: 1.2; }
+html.afa-app .frame { border-radius: 16px; overflow: hidden; }
+html.afa-app .tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+html.afa-app .tab { padding: 0 .5rem; border-right: 0; }
+html.afa-app .tab:first-child { border-right: 2px solid var(--fg); }
+html.afa-app .v-scroll { height: 28rem; height: min(28rem, 54dvh); max-height: none; }
+html.afa-app .sr-list { height: 28rem; height: min(28rem, 54dvh); max-height: none; }
+html.afa-app .sr-row { grid-template-columns: minmax(4.5rem, 6.5rem) minmax(0, 1fr); gap: .5rem; }
+html.afa-app .report { padding: 16px; border-radius: 16px; }
+html.afa-app .score-num output { font-size: 3rem; }
+html.afa-app .f { border-radius: 12px; }
+html.afa-app .legend { font-size: .875rem; }
+
+/* tools */
+html.afa-app .outline li { flex-wrap: wrap; gap: .1rem .6rem; }
+html.afa-app .outline li > * { min-width: 0; overflow-wrap: anywhere; }
+html.afa-app .o-role { min-width: 0; }
+html.afa-app .keys td:first-child { white-space: normal; }
+html.afa-app .cc-table { font-size: .875rem; }
+html.afa-app .cc-table th, html.afa-app .cc-table td { padding: .4rem .3rem; }
+html.afa-app .tl { grid-template-columns: 3rem minmax(0, 1fr); }
+
+/* learn */
+html.afa-app .pipe { gap: 12px; grid-template-columns: 1fr; counter-reset: s; }
+html.afa-app .pipe li { padding: 14px 16px; border: 1.5px solid var(--line); border-top: 1.5px solid var(--line); border-radius: 16px; background: var(--surface); }
+html.afa-app .stack { margin-top: 1rem; }
+html.afa-app .stack li { border-radius: 999px; font-size: .8125rem; }
+
+html.afa-app pre, html.afa-app table { max-width: 100%; }
+html.afa-app pre { overflow-x: auto; }
+
+/* ---------- camera reader screen ---------- */
+html.afa-reader .afa-capture { text-align: center; justify-items: stretch; }
+.afa-cam-ico { width: 76px; height: 76px; margin: 4px auto 2px; display: grid; place-items: center; border-radius: 50%; background: var(--focus); color: #0B1226; box-shadow: 0 0 0 6px var(--bg), 0 0 0 8px var(--fg); }
+.afa-cam-ico svg { width: 38px; height: 38px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.afa-big { width: 100%; min-height: 56px; font-size: 1.1rem; }
+.afa-file { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+.afa-file:focus-visible + label { outline: 3px solid var(--fg); outline-offset: 2px; box-shadow: 0 0 0 6px var(--focus); }
+html.afa-reader #text { white-space: pre-wrap; text-align: left; font-size: 1.1rem; line-height: 1.6; }
+html.afa-reader #text:empty { display: none; }
+html.afa-reader #say { width: 100%; min-height: 56px; font-size: 1.1rem; }
+html.afa-reader .status:empty { display: none; }
+
+@media (min-width: 700px) {   /* tablets and landscape: keep the column readable */
+  html.afa-app main { max-width: 44rem; margin-inline: auto; }
+  .afa-tabs { padding-inline: max(var(--gx), calc((100% - 44rem) / 2)); }
+}

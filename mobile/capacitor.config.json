@@ -1,0 +1,11 @@
+{
+  "appId": "com.accessforall.app",
+  "appName": "AccessForAll",
+  "webDir": "www",
+  "plugins": {
+    "CapacitorHttp": {
+      "enabled": true
+    }
+  },
+  "backgroundColor": "#F3F5FA"
+}
