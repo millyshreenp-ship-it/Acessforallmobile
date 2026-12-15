@@ -8,6 +8,7 @@
 ## Mobile app (Android)
 
 AccessForAll also ships as a phone app that brings the same engine to your pocket.
+docs: add mobile app section
 
 | Tab | What it does |
 |---|---|
