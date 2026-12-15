@@ -5,6 +5,19 @@
 > Built around WCAG 2.2. Free, self-hostable, and powered by the free Google Gemini API.
 
 ---
+## Mobile app (Android)
+
+AccessForAll also ships as a phone app that brings the same engine to your pocket.
+
+| Tab | What it does |
+|---|---|
+| **Demo** | Scan a deliberately broken shop (score 18/100), then generate the accessible version. Includes screen reader view and tab order overlay. |
+| **Scan** | Paste a public URL or raw HTML. The backend audits it, applies fixes and re-tests. Fast mode is rules only, Thorough mode adds Gemini. |
+| **Tools** | Visual: contrast checker, page outline. Hearing: captions, transcript, plain-language checker. Motor: full keyboard navigation, simplified forms. |
+| **Camera** | Photograph printed English text and the app reads it aloud. |
+| **Learn** | Explains the pipeline: crawl, audit, perceive, repair, verify. |
+
+Display settings (dark and high contrast modes, text size up to 300%, line spacing, larger touch targets, reduced motion) are built in and saved on the device.
 
 ## The problem
 
