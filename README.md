@@ -89,6 +89,13 @@ This scans a deliberately broken page, generates fixes and prints which were ver
 
 > **Never commit your `.env` file.** It holds your API key and is listed in `.gitignore`. Only `.env.example` (with a blank key) belongs in the repo.
 
+### Connect the mobile app to the backend
+
+The Scan tab needs the backend running. Demo, Tools and Learn work without it.
+
+1. Start the server with `docker compose up --build`.
+2. Keep your phone and computer on the same Wi-Fi.
+3. In the app, open Scan, then Server settings, and enter `http://<your-computer-ip>:8000`.
 ### Configuration (`.env`)
 
 | Variable | Default | Purpose |
